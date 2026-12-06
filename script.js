@@ -37,15 +37,17 @@ $(document).ready(function(){
 
         if(edytaIndeksowa == -1){
             operacje.push(operacja);
+            zapiszTO();
         }else{
             operacje[edytaIndeksowa] = operacja;
             edytaIndeksowa = -1;
+            zapiszTO();
 
             $("#formularz button[type='submit']").text("Dodaj operację");
             $("#komunikat").html("<p class='text-success'>Zmiany wprowadzone poprawnie</p>");
             
         }
-        
+        $("#formularz")[0].reset();
         wyswietl();
 
         // sprawdzenie pobierania w tablicy console.log(operacje);
@@ -178,6 +180,7 @@ $(document).ready(function(){
         let indeks = $(this).attr("data-index");
 
         operacje.splice(indeks, 1);
+        zapiszTO();
 
         wyswietl();
     });
@@ -194,4 +197,16 @@ $(document).ready(function(){
         $("#formularz button[type='submit']").text("Zapisz zmiany");
         
     })
+    function zapiszTO(){
+        localStorage.setItem("operacje",JSON.stringify(operacje));
+    }
+    function powrut(){
+        let zapiski = localStorage.getItem("operacje");
+
+        if(zapiski != null){
+            operacje = JSON.parse(zapiski);
+        }
+    }
+    powrut();
+    wyswietl();
 });
