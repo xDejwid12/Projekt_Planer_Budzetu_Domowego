@@ -7,8 +7,48 @@
     <title>Planer budżetu domowego</title>
 </head>
 <body>
+    
+    <div class="container mt-5 ">
+        <h1 class="text-center mb-4">Planer budżetu domowego</h1>
+        <div class="card">
+            <div class="card-body">
+                <h3 class="mb-3">Dodaj operację</h3>
+                <form id="formularz">
+                    <div class="mb-3">
+                        <label class="form-label">Opis operacji</label>
+                        <input type="text" id="opis" class="form-control" placeholder="Np. zakupy spożywcze">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kwota w zł:</label>
+                        <input type="number" id="kwota" class="form-control" placeholder="Np. 21.37" step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Typ operacji</label>
+                        <select id="typ" class="form-select">
+                            <option value="przychod">Przychód</option>
+                            <option value="wydatek">Wydatek</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kategoria:</label>
+                        <select id="kategoria" class="form-select">
+                            <option value="spozywcze">Spożywcze</option>
+                            <option value="dojazdy">Dojazdy</option>
+                            <option value="rozrywka">Rozrywka</option>
+                            <option value="rachunki">Rachunki</option>
+                            <option value="wynagrodzenie">Wypłata</option>
+                            <option value="przyjemnosci">Przyjemności</option>
+                            <option value="inne">Inne</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Dodaj operację</button>
+                </form>
+                <div id="komunikat" class="mt-3"></div>
+            </div>
+        </div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="script.js"></script> 
-
 </body>
 </html>
