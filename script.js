@@ -1,6 +1,7 @@
 
 $(document).ready(function(){
     let operacje = [];
+    let edytaIndeksowa = -1;
 
     $("#formularz").submit(function(e){
         e.preventDefault();
@@ -34,7 +35,17 @@ $(document).ready(function(){
             kategoria: kategoria
         };
 
-        operacje.push(operacja);
+        if(edytaIndeksowa == -1){
+            operacje.push(operacja);
+        }else{
+            operacje[edytaIndeksowa] = operacja;
+            edytaIndeksowa = -1;
+
+            $("#formularz button[type='submit']").text("Dodaj operację");
+            $("#komunikat").html("<p class='text-success'>Zmiany wprowadzone poprawnie</p>");
+            
+        }
+        
         wyswietl();
 
         // sprawdzenie pobierania w tablicy console.log(operacje);
@@ -109,7 +120,10 @@ $(document).ready(function(){
                     "<td class ='"+ kolorKwota +"'>" + wyswietlOper[i].kwota + "zł</td>"+
                     "<td>" + sprTyp + "</td>"+
                     "<td>" + wyswietlOper[i].kategoria + "</td>"+
-                    "<td><button class='btn btn-danger' id='usun' data-index='" + indeks + "'>Usuń</button></td>"+
+                    "<td>"+
+                    "<button class='btn btn-warning' id='edyta' data-index='" + indeks + "'>Edytuj</button>"+
+                    "<button class='btn btn-danger' id='usun' data-index='" + indeks + "'>Usuń</button>"+
+                    "</td>"+
                 "</tr>"
             );
         }
@@ -167,4 +181,17 @@ $(document).ready(function(){
 
         wyswietl();
     });
+    $("#listaOperacji").on("click","#edyta",function(){
+        let indeks = $(this).attr("data-index");
+
+        $("#opis").val(operacje[indeks].opis);
+        $("#kwota").val(operacje[indeks].kwota);
+        $("#typ").val(operacje[indeks].typ);
+        $("#kategoria").val(operacje[indeks].kategoria);
+
+        edytaIndeksowa = indeks;
+        
+        $("#formularz button[type='submit']").text("Zapisz zmiany");
+        
+    })
 });
