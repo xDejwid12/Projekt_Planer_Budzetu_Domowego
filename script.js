@@ -33,6 +33,7 @@ $(document).ready(function(){
         $("#listaOperacji").empty();
         let wydatki = 0;
         let przychody = 0;
+        let kategorieWydawania = {};
 
         for(let i = 0; i < operacje.length; i++){
                 let kolorKwota = "";
@@ -42,10 +43,15 @@ $(document).ready(function(){
                     kolorKwota  = "text-danger"
                 }
                 let sprTyp = "";
-                if(operacje[i].typ == "przychod"){
-                    sprTyp = "Przychód"
-                }else{
+                if(operacje[i].typ == "wydatek"){
+                    
+                    if(kategorieWydawania[operacje[i].kategoria] == undefined){
+                        kategorieWydawania[operacje[i].kategoria] = 0;
+                    }
                     sprTyp = "Wydatek"
+                    kategorieWydawania[operacje[i].kategoria] += operacje[i].kwota;
+                }else{
+                    sprTyp = "Przychód"
                 }
                 $("#listaOperacji").append(
                     "<tr>" +
@@ -72,6 +78,17 @@ $(document).ready(function(){
         }else{
             $("#saldoOgolem").removeClass("text-success");
             $("#saldoOgolem").addClass("text-danger");
+        }
+        $("#wszystkieKategorie").empty();
+        for(let kategorie in kategorieWydawania){
+            let procent = (kategorieWydawania[kategorie] / wydatki )* 100;
+        
+            $("#wszystkieKategorie").append(
+                "<p>"+ kategorie + " - " + kategorieWydawania[kategorie].toFixed(2) + "zł (" + procent.toFixed(1) + " %)</p>"+
+                "<div class='pasek'>"+
+                    "<div class='wypelnienie' style='width: "+ procent.toFixed(1) + "%'></div>"+
+                "</div>"
+            )
         }
     }
     $("#listaOperacji").on("click","#usun", function(){
