@@ -47,6 +47,38 @@
                 <div id="komunikat" class="mt-3"></div>
             </div>
         </div>
+        <div class="row mt-4 mb-3 ">
+            <div class="col-4">
+                <label class="form-label">Typ operacji</label>
+                <select id="filtrujTyp" class="form-select">
+                    <option value="wszystkie">Wszystkie</option>
+                    <option value="przychod">Przychody</option>
+                    <option value="wydatek">Wydatki</option>
+                </select>
+            </div>
+            <div class="col-4">
+                <label class="form-label">Kategoria</label>
+                <select id="filtrujKategorie" class="form-select">
+                    <option value="wszystkie">Wszystkie</option>
+                    <option value="spozywcze">Spożywcze</option>
+                    <option value="dojazdy">Dojazdy</option>
+                    <option value="rozrywka">Rozrywka</option>
+                    <option value="rachunki">Rachunki</option>
+                    <option value="wynagrodzenie">Wypłata</option>
+                    <option value="przyjemnosci">Przyjemności</option>
+                    <option value="inne">Inne</option>
+                    
+                </select>
+            </div>
+            <div class="col-4">
+                <label class="form-label">Sortowanie</label>
+                <select id="sortowanko" class="form-select">
+                    <option value="brak">Domyślne</option>
+                    <option value="rosnaco">Rosnąco</option>
+                    <option value="malejaco">Malejąco</option>
+                </select>
+            </div>
+        </div>
         <div class="row mt-4">
             <h3 class="mb-3">Historia operacji</h3>
             <div class="col-12">
@@ -85,6 +117,8 @@
         <div class="row mt-4">
             <div class="col-12">
                 <h3>Zestawienie wydatków według kategorii</h3>
+                <div id="glownyPasior"></div>
+
                 <div id="wszystkieKategorie"></div>
             </div>
         </div>
