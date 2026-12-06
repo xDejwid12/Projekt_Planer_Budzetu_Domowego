@@ -20,7 +20,7 @@ $(document).ready(function(){
 
         let operacja = {
             opis: opis,
-            kwota: kwota,
+            kwota: Number(kwota),
             typ: typ,
             kategoria: kategoria
         };
@@ -31,6 +31,9 @@ $(document).ready(function(){
 
     function wyswietl(){
         $("#listaOperacji").empty();
+        let wydatki = 0;
+        let przychody = 0;
+
         for(let i = 0; i < operacje.length; i++){
                 let kolorKwota = "";
                 if(operacje[i].typ == "przychod"){
@@ -53,6 +56,22 @@ $(document).ready(function(){
                         "<td><button class='btn btn-danger' id='usun' data-index='" + i + "'>Usuń</button></td>"+
                     "</tr>"
                 )
+                if(operacje[i].typ == "przychod"){
+                    przychody += operacje[i].kwota;
+                }else{
+                    wydatki += operacje[i].kwota;
+                }
+        }
+        let saldo = przychody - wydatki;
+        $("#przychodyLacznie").text(przychody.toFixed(2)+ "zł");
+        $("#wydatkiLacznie").text(wydatki.toFixed(2)+ "zł");
+        $("#saldoOgolem").text(saldo.toFixed(2)+ "zł");
+        if(saldo >= 0){
+            $("#saldoOgolem").removeClass("text-danger");
+            $("#saldoOgolem").addClass("text-success");
+        }else{
+            $("#saldoOgolem").removeClass("text-success");
+            $("#saldoOgolem").addClass("text-danger");
         }
     }
     $("#listaOperacji").on("click","#usun", function(){
